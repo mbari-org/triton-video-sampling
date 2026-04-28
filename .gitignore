@@ -1,0 +1,44 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+*.dylib
+sample
+calibrate
+
+# Cache directories
+.metric_cache/
+.metric_cache_cpp/
+__pycache__/
+
+# Data directories (sampled frames and plots)
+data/
+plots/
+sampled_frames/
+*_frames/
+
+# Python virtual environment
+.venv/
+venv/
+*.pyc
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.claude/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Dependency artifacts
+_deps/
