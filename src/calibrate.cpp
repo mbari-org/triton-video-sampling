@@ -22,6 +22,14 @@ static constexpr const char* D_CACHE_DIR = "./.metric_cache_cpp";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
+static std::string repeat_str(const std::string& s, std::size_t count) {
+    std::string result;
+    result.reserve(s.length() * count);
+    for (std::size_t i = 0; i < count; ++i)
+        result += s;
+    return result;
+}
+
 static float percentile(std::vector<float> v, double p) {
     if (v.empty()) return 0.f;
     std::sort(v.begin(), v.end());
@@ -41,7 +49,7 @@ static void print_distributions(const std::vector<FrameRecord>& records) {
     std::printf("  %-14s", "metric");
     for (double p : PCTS)
         std::printf("  %5s", (std::string("p") + std::to_string(int(p))).c_str());
-    std::printf("\n  %s\n", std::string(14 + 7*9, '\u2500').c_str());
+    std::printf("\n  %s\n", repeat_str("─", 14 + 7*9).c_str());
 
     auto print_row = [&](const char* label, double FrameRecord::*field) {
         std::vector<float> vals;
@@ -118,7 +126,7 @@ static void print_threshold_sweep(
     std::printf("  %-22s%-*s", "gate", COL_W, "current");
     for (double r : TARGET_RATES)
         std::printf("%-*s", COL_W, (std::to_string(int(r * 100)) + "%").c_str());
-    std::printf("\n  %s\n", std::string(22 + COL_W * (1 + 4), '\u2500').c_str());
+    std::printf("\n  %s\n", repeat_str("─", 22 + COL_W * (1 + 4)).c_str());
 
     auto print_row = [&](const char* label, auto current, const std::vector<float>& vals,
                          bool is_min_gate) {
@@ -249,7 +257,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::printf("\n%s\n", std::string(70, '\u2500').c_str());
+    std::printf("\n%s\n", repeat_str("─", 70).c_str());
     std::printf("Combined: %zu frames across %zu video(s)\n\n", 
                 all_records.size(), videos.size());
 
