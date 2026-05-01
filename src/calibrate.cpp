@@ -151,8 +151,7 @@ static void print_threshold_sweep(
 
 int main(int argc, char* argv[]) {
     CLI::App app{"Analyze AUV video clips to calibrate quality thresholds.\n\n"
-                 "Reports metric distributions, gate evaluation, and threshold sweep.\n"
-                 "For visualization plots, use the Python calibrate.py tool."};
+                 "Reports metric distributions, gate evaluation, and threshold sweep."};
 
     std::vector<std::string> video_paths;
     double      sample_fps      = D_SAMPLE_FPS;
@@ -274,9 +273,6 @@ int main(int argc, char* argv[]) {
     std::printf("\n\u2500\u2500 3. Per-gate threshold sweep (to achieve target pass rates) \u2500\u2500\u2500\u2500\u2500\u2500\n");
     print_threshold_sweep(all_records, min_brightness, max_brightness,
                          min_sharpness, min_entropy);
-
-    std::printf("\nFor visualization plots (CDF, time-domain, grid occupancy),\n");
-    std::printf("use the Python calibrate.py tool with matplotlib installed.\n");
 
     return 0;
 }

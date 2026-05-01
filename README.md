@@ -230,18 +230,10 @@ cmake -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 ..
 **C++17 not supported:**
 Update compiler to GCC 7+ or Clang 5+
 
-## License
-
-This project is provided as-is for research and development purposes.
-
-## Citation
-
-If you use this tool in published research, please cite:
-```
-Triton Video Sampling Toolkit
-https://github.com/your-org/triton-video-sampling
-```
-
 ## Contact
 
-For questions or issues, please open a GitHub issue or contact the maintainers.
+For questions or issues, please open a GitHub issue or contact the maintainer ([Kevin Barnard](mailto:kbarnard@mbari.org)).
+
+---
+
+&copy; 2026 Monterey Bay Aquarium Research Institute (MBARI)
