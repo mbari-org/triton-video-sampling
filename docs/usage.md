@@ -25,7 +25,7 @@ Extract a diverse subset of high-quality frames from a directory of videos.
 
 #### `--root-dir <path>`
 
-Root directory containing `.mp4` video files. Searched recursively.
+Root directory containing `.mp4` video files.
 
 **Example**:
 ```bash

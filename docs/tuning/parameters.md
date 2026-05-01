@@ -28,15 +28,14 @@ Complete reference for all `sample` and `calibrate` parameters.
 **Expected structure**:
 ```
 /mnt/storage/AUV_data/
-  Triton43_2024-01-15/
-    camera_1/
-      video001.mp4
-      video002.mp4
+  Triton43_20250904T120000Z_Cam1_001.mp4
+  Triton43_20250904T120500Z_Cam1_002.mp4
+  Triton43_20250904T121000Z_Cam1_003.mp4
 ```
 
 **Requirements**:
 - Must exist and be readable
-- Must contain camera subdirectories (`camera_<N>` or `camera<N>`)
+- Must contain `.mp4` files with format: `{vehicle}_{timestamp}_Cam{N}_{id}.mp4`
 
 **Notes**:
 - No default value (must be specified)
@@ -46,14 +45,14 @@ Complete reference for all `sample` and `calibrate` parameters.
 
 ### `--camera <id>`
 
-**Description**: Camera ID to process (subdirectory name suffix).
+**Description**: Camera ID to process (matches `Cam<N>` in video filename).
 
 **Example**:
 ```bash
 --camera 1
 ```
 
-**Effect**: Searches for `camera_1/` or `camera1/` subdirectories.
+**Effect**: Processes only video files containing `Cam1` in their filename (e.g., `Triton43_20250904T120000Z_Cam1_001.mp4`).
 
 **Default**: (required, no default)
 
@@ -281,7 +280,7 @@ Complete reference for all `sample` and `calibrate` parameters.
 
 **Description**: Directory for extracted frame images.
 
-**Default**: `./output_frames`
+**Default**: `./sampled_frames`
 
 **Example**:
 ```bash
@@ -294,8 +293,10 @@ Complete reference for all `sample` and `calibrate` parameters.
 
 **Naming convention**:
 ```
-camera_1__2024-01-15T14-32-18.450Z.png
+Triton43_Cam1_20250904T120315Z_0001234.png
 ```
+
+**Format**: `{vehicle}_Cam{N}_{ISO_timestamp}_{frame_idx:07d}{ext}`
 
 ---
 
@@ -321,13 +322,13 @@ camera_1__2024-01-15T14-32-18.450Z.png
 
 ---
 
-### `--output-format <format>`
+### `--format <format>`
 
 **Description**: Output image format.
 
-**Values**: `png` | `jpg` | `jpeg`
+**Values**: `.png` | `.jpg` | `.jpeg`
 
-**Default**: `png`
+**Default**: `.png`
 
 **Comparison**:
 
@@ -436,7 +437,7 @@ When the same parameter can be specified multiple ways:
 
 The tool validates parameters at startup:
 
-- **root-dir**: Must exist and contain camera subdirectories
+- **root-dir**: Must exist and contain `.mp4` video files
 - **camera**: Must be positive integer
 - **min/max-brightness**: Must be in [0, 255], min < max
 - **min-sharpness**: Must be non-negative
@@ -512,8 +513,8 @@ The tool validates parameters at startup:
 
 Before running `sample`, ensure:
 
-- [ ] `--root-dir` points to correct directory structure
-- [ ] `--camera` matches your camera subdirectory naming
+- [ ] `--root-dir` points to directory containing video files
+- [ ] `--camera` matches `Cam<N>` in your video filenames
 - [ ] Quality thresholds tuned via `calibrate` (target 40–70% pass rate)
 - [ ] `--max-frames` matches annotation capacity
 - [ ] `--min-gap` appropriate for vehicle speed

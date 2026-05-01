@@ -69,7 +69,7 @@ std::vector<std::pair<fs::path, FileMeta>> collect_videos(
 
 **Parameters**:
 
-- `root_dir`: Root directory to search (recursive)
+- `root_dir`: Root directory to search (non-recursive, immediate children only)
 - `camera`: Camera index (matches `Cam<N>` in filename)
 - `max_videos`: Limit number of videos (-1 = unlimited)
 

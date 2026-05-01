@@ -426,7 +426,7 @@ Create a **pristine dataset** for long-term archival or publication:
   --sample-fps 1.0 \
   --n-bins 8 \
   --max-per-cell 5 \
-  --output-format png \
+  --format .png \
   --jobs 4
 ```
 
@@ -478,7 +478,7 @@ Fast preview run to check data quality or test parameters:
   --sample-fps 0.5 \
   --n-bins 6 \
   --jobs 8 \
-  --output-format jpg
+  --format .jpg
 ```
 
 ### Rationale
