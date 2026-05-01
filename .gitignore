@@ -9,7 +9,6 @@ calibrate
 
 # Cache directories
 .metric_cache/
-.metric_cache_cpp/
 __pycache__/
 
 # Data directories (sampled frames and plots)

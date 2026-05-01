@@ -18,7 +18,7 @@ static constexpr double D_MIN_SHARPNESS  = 15.0;
 static constexpr double D_MIN_ENTROPY    = 2.5;
 static constexpr int    D_N_BINS         = 8;
 static constexpr int    D_MAX_PER_CELL   = -1;
-static constexpr const char* D_CACHE_DIR = "./.metric_cache_cpp";
+static constexpr const char* D_CACHE_DIR = "./.metric_cache";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

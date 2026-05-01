@@ -18,9 +18,6 @@
 
 // ── Defaults ──────────────────────────────────────────────────────────────────
 
-static constexpr const char* D_ROOT_DIR =
-    "/run/user/1000/gvfs/smb-share:server=thalassa,share=m3_proj_bioinspiration"
-    "/Triton/2025/09/04/Recordings";
 static constexpr int    D_CAMERA         = 1;
 static constexpr double D_SAMPLE_FPS     = 1.0;
 static constexpr int    D_MAX_FRAMES     = 5000;
@@ -31,7 +28,7 @@ static constexpr double D_MIN_SHARPNESS  = 15.0;
 static constexpr double D_MIN_ENTROPY    = 2.5;
 static constexpr int    D_N_BINS         = 8;
 static constexpr const char* D_OUTPUT_DIR = "./sampled_frames";
-static constexpr const char* D_CACHE_DIR  = "./.metric_cache_cpp";
+static constexpr const char* D_CACHE_DIR  = "./.metric_cache";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -242,7 +239,7 @@ int main(int argc, char* argv[]) {
     CLI::App app{"Sparse, diverse frame sampler for AUV midwater transect video."};
     app.formatter(std::make_shared<CLI::Formatter>());
 
-    std::string root_dir    = D_ROOT_DIR;
+    std::string root_dir;
     std::string output_dir  = D_OUTPUT_DIR;
     std::string cache_dir   = D_CACHE_DIR;
     std::string format      = ".png";
@@ -261,7 +258,7 @@ int main(int argc, char* argv[]) {
     int         jobs            = 1;
 
     app.add_option("--root-dir",       root_dir,       "Root directory to search for .mp4 files")
-       ->capture_default_str();
+       ->required();
     app.add_option("--camera",         camera,         "Camera index (matches Cam<N> in filename)")
        ->capture_default_str();
     app.add_option("--sample-fps",     sample_fps,     "Frames per second to examine in pass 1")

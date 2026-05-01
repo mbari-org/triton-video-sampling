@@ -15,7 +15,6 @@ This toolkit provides two complementary C++ executables:
   - Reports metric distributions across one or more videos
   - Shows per-gate and combined rejection rates
   - Generates threshold sweep recommendations for target pass rates
-  - For visualization plots, use `calibrate.py` (requires Python + matplotlib)
 
 ## Key Features
 
@@ -84,11 +83,6 @@ Before running the sampler on a large dataset, analyze a representative clip to 
 - Per-gate rejection breakdown
 - Threshold sweep recommendations for 80%, 60%, 40%, 20% pass rates
 
-**For visualization plots** (CDF, time-domain, grid occupancy), use the Python version:
-```bash
-python calibrate.py path/to/sample_video.mp4 --plot-dir ./plots
-```
-
 ### 2. Sample Frames
 
 Run the production sampler on a directory of videos:
@@ -124,7 +118,7 @@ Run the production sampler on a directory of videos:
 - `--max-per-cell`: Max candidates per grid cell (auto: `ceil(max-frames/n-bins³)`)
 - `--format`: Output format (`.png`, `.jpg`, `.jpeg`)
 - `--output-dir`: Destination for extracted frames
-- `--cache-dir`: Metric cache directory (`./.metric_cache_cpp` default)
+- `--cache-dir`: Metric cache directory (`./.metric_cache` default)
 - `--no-cache`: Force full re-scan, ignore cache
 - `--jobs`: Parallel threads for Pass 1 (requires OpenMP)
 
@@ -190,30 +184,8 @@ triton-video-sampling/
 │   └── calibrate.cpp             # Calibration tool executable
 ├── CMakeLists.txt                # Build configuration
 ├── .gitignore                    # Git ignore patterns
-├── README.md                     # This file
-├── requirements.txt              # Python dependencies (for calibrate.py)
-├── calibrate.py                  # Python calibration tool (with plots)
-├── sample.py                     # Legacy Python sampler (deprecated)
-└── triton_sampling.py            # Legacy Python library (deprecated)
+└── README.md                     # This file
 ```
-
-## Python Tools (Optional)
-
-For users who prefer Python or need visualization plots:
-
-```bash
-# Create virtual environment
-python3 -m venv .venv
-source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run Python calibration tool with plots
-python calibrate.py path/to/video.mp4 --plot-dir ./plots
-```
-
-**Note:** The C++ and Python implementations use different cache hash functions (FNV-1a vs. SHA1), so caches are not shared between them. Use `--cache-dir` to specify separate directories or `--no-cache` to disable.
 
 ## Performance Notes
 
@@ -231,10 +203,10 @@ python calibrate.py path/to/video.mp4 --plot-dir ./plots
 **Solution:** Ensure OpenCV has FFMPEG/GStreamer support:
 ```bash
 pkg-config --modversion opencv4
-python3 -c "import cv2; print(cv2.getBuildInformation())" | grep -i ffmpeg
+pkg-config --libs opencv4 | grep -i ffmpeg
 ```
 
-If missing, reinstall OpenCV from system packages (not pip):
+If missing, reinstall OpenCV from system packages:
 ```bash
 sudo apt install libopencv-dev  # Ubuntu/Debian
 ```
